@@ -6,7 +6,6 @@ astro + typescript, ohne css-framework. node >= 22.12.
 npm install
 npm run dev     # http://localhost:4321
 npm run build
-npm start       # startet dist/server/entry.mjs (PORT, HOST setzen)
 npm run check   # typprüfung
 ```
 
@@ -69,6 +68,6 @@ Vorlage: `.env.example`, als `.env.local` kopieren.
 
 ## deployment
 
-Fast alle seiten werden beim build als html erzeugt (`dist/client`). Startseite und kontaktseite sowie das formular laufen über den node-server: `npm start` auf einem node-host, davor ein reverse proxy mit https. Weitere domains für das formular in `security.allowedDomains` in `astro.config.mjs` eintragen.
+Fast alle seiten werden beim build als html erzeugt. Startseite und kontaktseite sowie das formular laufen als vercel functions (`@astrojs/vercel`). Env-variable `INQUIRY_WEBHOOK_URL` in den vercel-projekteinstellungen setzen. Weitere domains für das formular in `security.allowedDomains` in `astro.config.mjs` eintragen.
 
 Rein statisches hosting ginge auch: dann in `src/pages/index.astro` und `kontakt.astro` `prerender = false` entfernen und das formular direkt an formsubmit.co schicken.

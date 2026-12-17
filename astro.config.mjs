@@ -1,11 +1,11 @@
 import { defineConfig, envField } from "astro/config";
-import node from "@astrojs/node";
+import vercel from "@astrojs/vercel";
 
 export default defineConfig({
   site: "https://elektro-krone.de",
   trailingSlash: "never",
-  // seiten werden beim build erzeugt. start- und kontaktseite (prerender = false) und das formular brauchen den node-server
-  adapter: node({ mode: "standalone" }),
+  // seiten werden beim build erzeugt. start- und kontaktseite (prerender = false) und das formular laufen als vercel functions
+  adapter: vercel(),
   devToolbar: { enabled: false },
   env: {
     schema: {
