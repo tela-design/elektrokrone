@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "anatomicus": {
+      "root": "anatomicus",
+      "framework": "astro"
+    },
+    "elektro-krone-next": {
+      "root": "elektro-krone-next",
+      "framework": "nextjs"
+    },
+    "teladesign-astro": {
+      "root": "teladesign-astro",
+      "framework": "astro"
+    },
+    "teladesign-old": {
+      "root": "teladesign-old",
+      "framework": "create-react-app"
+    },
+    "zahnkranz-astro": {
+      "root": "zahnkranz-astro",
+      "framework": "astro"
+    }
+  },
+  "rewrites": []
+}
