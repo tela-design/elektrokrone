@@ -49,28 +49,28 @@ const teaser = [
       <li>
         <Icon name="shield" />
         <span>
-          <strong>Elektromeisterbetrieb</strong>
+          <strong>Elektromeisterbetrieb</strong>{" "}
           <small>{owner.name}</small>
         </span>
       </li>
       <li>
         <Icon name="clock" />
         <span>
-          <strong>Seit 2022</strong>
+          <strong>Seit 2022</strong>{" "}
           <small>heute als GmbH</small>
         </span>
       </li>
       <li>
         <Icon name="check" />
         <span>
-          <strong>{reviewStats.rating.toFixed(1).replace(".", ",")} von 5 Sternen</strong>
+          <strong>{reviewStats.rating.toFixed(1).replace(".", ",")} von 5 Sternen</strong>{" "}
           <small>{reviewStats.count} Google-Bewertungen</small>
         </span>
       </li>
       <li>
         <Icon name="phone" />
         <span>
-          <strong>{hours[0].days}</strong>
+          <strong>{hours[0].days}</strong>{" "}
           <small>{hours[0].time}</small>
         </span>
       </li>
@@ -158,6 +158,7 @@ const teaser = [
                 label={p.name}
                 class="partner-logo"
                 sizes="260px"
+                maxWidth={520}
               />
               <span class="partner-name">{p.name}</span>
             </a>

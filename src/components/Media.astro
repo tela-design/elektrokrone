@@ -10,12 +10,14 @@ interface Props {
   label?: string;
   sizes?: string;
   class?: string;
+  maxWidth?: number; // z.b. kleine logos: nie breiter laden als nötig
 }
-const { src, alt, label, sizes = "(max-width: 768px) 100vw, 50vw", class: className = "" } = Astro.props;
+const { src, alt, label, sizes = "(max-width: 768px) 100vw, 50vw", class: className = "", maxWidth } = Astro.props;
 
 const meta = src ? asset(src) : null;
 // passende größen für das srcset, nie größer als das original
-const widths = meta ? [...[384, 640, 828, 1200].filter((w) => w < meta.width), Math.min(meta.width, 1600)] : [];
+const limit = maxWidth ?? 1600;
+const widths = meta ? [...[384, 640, 828, 1200].filter((w) => w < meta.width && w < limit), Math.min(meta.width, limit)] : [];
 ---
 {
   meta ? (

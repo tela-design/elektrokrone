@@ -177,7 +177,7 @@ export const services: Service[] = [
   },
   {
     slug: "glasfaser-ftth",
-    title: "Glasfaser Ausbau FTTH",
+    title: "Glasfaser-Ausbau FTTH",
     icon: "fiber",
     summary: "Glasfaser-Hausanschluss, Verlegung im Gebäude, ONT-Installation und Inbetriebnahme.",
     items: [
