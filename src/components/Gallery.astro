@@ -1,0 +1,89 @@
+---
+import { getImage } from "astro:assets";
+import { asset } from "@/lib/assets";
+import Icon from "./Icon.astro";
+import Media from "./Media.astro";
+
+interface Props {
+  items: { src: string; caption: string }[];
+}
+const items = await Promise.all(
+  Astro.props.items.map(async (item) => {
+    const meta = asset(item.src);
+    const large = await getImage({ src: meta, width: Math.min(meta.width, 1600) });
+    return { ...item, large: large.src };
+  }),
+);
+---
+<div class="gallery">
+  {items.map((item) => (
+    <button type="button" class="gallery-item" data-large={item.large} data-caption={item.caption} aria-label={`${item.caption} vergrößern`}>
+      <Media src={item.src} alt={item.caption} sizes="(max-width: 640px) 50vw, 300px" />
+      <span class="zoom">
+        <Icon name="zoom" />
+      </span>
+    </button>
+  ))}
+</div>
+
+<div class="lightbox" role="dialog" aria-modal="true" hidden>
+  <div class="lightbox-frame">
+    <div class="media lightbox-media">
+      <img alt="" />
+    </div>
+    <p class="lightbox-caption"></p>
+  </div>
+  <button class="lb-btn lb-close" type="button" aria-label="schließen">
+    <Icon name="close" />
+  </button>
+  <button class="lb-btn lb-prev" type="button" aria-label="vorheriges bild">
+    <Icon name="chev-left" />
+  </button>
+  <button class="lb-btn lb-next" type="button" aria-label="nächstes bild">
+    <Icon name="chev-right" />
+  </button>
+</div>
+
+<script>
+  const items = [...document.querySelectorAll<HTMLButtonElement>(".gallery-item")];
+  const box = document.querySelector<HTMLElement>(".lightbox")!;
+  const image = box.querySelector("img")!;
+  const caption = box.querySelector(".lightbox-caption")!;
+  let index = 0;
+
+  // das raster liegt in einem .reveal mit eigener ebene, die lightbox gehört deshalb an den body
+  document.body.append(box);
+
+  const show = (i: number) => {
+    index = (i + items.length) % items.length;
+    const { large = "", caption: text = "" } = items[index].dataset;
+    image.src = large;
+    image.alt = text;
+    caption.textContent = text;
+    box.setAttribute("aria-label", text);
+    box.hidden = false;
+    document.body.style.overflow = "hidden";
+  };
+
+  const close = () => {
+    box.hidden = true;
+    image.removeAttribute("src");
+    document.body.style.overflow = "";
+  };
+
+  items.forEach((item, i) => item.addEventListener("click", () => show(i)));
+
+  box.addEventListener("click", (e) => {
+    const target = e.target as Element;
+    if (target.closest(".lb-prev")) show(index - 1);
+    else if (target.closest(".lb-next")) show(index + 1);
+    else if (target.closest(".lb-close") || !target.closest(".lightbox-frame")) close();
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowRight") show(index + 1);
+    if (e.key === "ArrowLeft") show(index - 1);
+  });
+</script>

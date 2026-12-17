@@ -1,0 +1,132 @@
+---
+import PageHero from "@/components/PageHero.astro";
+import Reveal from "@/components/Reveal.astro";
+import { owner, site } from "@/data/site";
+import Base from "@/layouts/Base.astro";
+---
+<Base title="Impressum" description="Impressum der Elektro Krone GmbH: Anschrift, Kontakt, Registerangaben und Berufshaftpflicht." path="/impressum" image={false}>
+  <PageHero eyebrow="Rechtliches" title="Impressum" />
+
+  <section class="section">
+    <div class="wrap legal">
+      <Reveal>
+        <article class="card">
+          <h2>Angaben gemäß § 5 DDG</h2>
+          <p>{site.name}<br />{site.street}<br />{site.zip} {site.city}</p>
+          <p>Vertreten durch den Geschäftsführer: {owner.name}</p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Kontakt</h2>
+          <p>
+            Telefon: <a href={site.phoneHref}>{site.phone}</a>
+            <br />
+            E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Register und Umsatzsteuer</h2>
+          <p>Registergericht: Amtsgericht Freiburg im Breisgau<br />Registernummer: HRB 734873</p>
+          <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: DE459902422</p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Gewerbeanmeldung</h2>
+          <p>Die Gewerbeanmeldung nach § 14 oder § 55c GewO wurde am 06.10.2022 durch die Gemeinde Rielasingen-Worblingen erteilt.</p>
+          <p>Neue Gewerbeanmeldung für die GmbH wurde am 13.02.2026 von der Gemeindeverwaltung Hilzingen erteilt.</p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Berufsbezeichnung und berufsrechtliche Regelungen</h2>
+          <p>
+            Berufsbezeichnung: Elektrotechnikerhandwerk
+            <br />
+            Zuständige Kammer: Handwerkskammer Konstanz, Webersteig 3, 78462 Konstanz, Deutschland
+            <br />
+            Verliehen in: Deutschland
+            <br />
+            Berufsrechtliche Regelung: Handwerksordnung (HwO), abrufbar unter{" "}
+            <a href="https://www.gesetze-im-internet.de/hwo/" target="_blank" rel="noopener">
+              gesetze-im-internet.de/hwo
+            </a>
+          </p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Berufshaftpflichtversicherung</h2>
+          <p>
+            <strong>Name und Sitz des Versicherers:</strong>
+            <br />
+            SV SparkassenVersicherung, Geschäftsstelle Engen, Bahnhofstr. 3, 78234 Engen
+          </p>
+          <p><strong>Geltungsraum der Versicherung:</strong> Deutschland</p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Verbraucherstreitbeilegung</h2>
+          <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Haftung für Inhalte</h2>
+          <p>
+            Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen
+            verantwortlich. Für fremde Informationen gelten die Haftungsregeln der Art. 4 bis 8 der Verordnung (EU)
+            2022/2065 (Digital Services Act). Eine allgemeine Pflicht, übermittelte oder gespeicherte fremde
+            Informationen zu überwachen oder aktiv nach rechtswidrigen Tätigkeiten zu forschen, besteht nicht.
+            Verpflichtungen zur Entfernung oder Sperrung von Informationen nach den allgemeinen Gesetzen bleiben
+            unberührt. Bei Bekanntwerden von Rechtsverletzungen werden wir die betreffenden Inhalte umgehend entfernen.
+          </p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Haftung für Links</h2>
+          <p>
+            Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb
+            können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets
+            der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der
+            Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht
+            erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer
+            Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.
+          </p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Urheberrecht</h2>
+          <p>
+            Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen
+            Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen
+            des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und
+            Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf
+            dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden
+            Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden,
+            bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte
+            umgehend entfernen.
+          </p>
+          <p class="quote-note">
+            Quelle: <a href="https://www.e-recht24.de" target="_blank" rel="noopener">eRecht24</a>
+          </p>
+        </article>
+      </Reveal>
+    </div>
+  </section>
+</Base>

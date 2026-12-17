@@ -1,0 +1,135 @@
+---
+// entwurf: vor dem livegang rechtlich prüfen lassen und hosting-angaben ergänzen
+import PageHero from "@/components/PageHero.astro";
+import Reveal from "@/components/Reveal.astro";
+import { owner, site } from "@/data/site";
+import Base from "@/layouts/Base.astro";
+---
+<Base title="Datenschutz" description="Datenschutzerklärung der Elektro Krone GmbH: welche Daten die Website verarbeitet und welche Rechte Sie haben." path="/datenschutz">
+  <PageHero eyebrow="Rechtliches" title="Datenschutzerklärung" />
+
+  <section class="section">
+    <div class="wrap legal">
+      <Reveal>
+        <article class="card">
+          <h2>Verantwortlicher</h2>
+          <p>
+            {site.name}
+            <br />
+            Geschäftsführer: {owner.name}
+            <br />
+            {site.street}, {site.zip} {site.city}
+            <br />
+            E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a>
+            <br />
+            Telefon: <a href={site.phoneHref}>{site.phone}</a>
+          </p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Hosting und Server-Logdateien</h2>
+          <p>
+            Beim Aufruf der Website verarbeitet unser Hosting-Anbieter technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und Betriebssystem. Das ist erforderlich, um die Website auszuliefern und sicher zu betreiben (Art. 6 Abs. 1 lit. f DSGVO). Die Daten werden gelöscht, sobald sie dafür nicht mehr benötigt werden.
+          </p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Kontakt per E-Mail und Telefon</h2>
+          <p>
+            Wenn Sie uns anrufen oder eine E-Mail schreiben, verarbeiten wir Ihre Angaben, um Ihr Anliegen zu bearbeiten (Art. 6 Abs. 1 lit. b DSGVO für Anfragen rund um einen Auftrag, sonst lit. f DSGVO).
+          </p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Kontaktformular</h2>
+          <p>
+            Über das Formular verarbeiten wir Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht, optional auch Telefonnummer und Anliegen. Die Angaben nutzen wir ausschließlich zur Bearbeitung Ihrer Anfrage. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO) sowie die Durchführung vorvertraglicher Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO). Eine Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen. Die Angaben sind freiwillig, ohne die Pflichtfelder können wir Ihre Anfrage aber nicht über das Formular entgegennehmen.
+          </p>
+          <p>
+            Für die Zustellung per E-Mail nutzen wir den Dienst FormSubmit (formsubmit.co) des Anbieters Devro LABS. Dabei werden Ihre Angaben an diesen Dienst übertragen. Eine Verarbeitung außerhalb der Europäischen Union kann nicht ausgeschlossen werden. Informationen des Anbieters finden Sie unter{" "}
+            <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener">
+              formsubmit.co/privacy.pdf
+            </a>
+            . Wenn Sie das nicht möchten, schreiben Sie uns bitte direkt per E-Mail.
+          </p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Karte (OpenStreetMap)</h2>
+          <p>
+            Auf der Kontaktseite binden wir eine Karte von OpenStreetMap ein (OpenStreetMap Foundation, St John’s Innovation Centre, Cowley Road, Cambridge, CB4 0WS, Vereinigtes Königreich). Beim Aufruf der Kontaktseite wird die Karte von den Servern der OpenStreetMap Foundation geladen, dabei wird insbesondere Ihre IP-Adresse übertragen. Rechtsgrundlage ist unser Interesse, unseren Standort verständlich darzustellen (Art. 6 Abs. 1 lit. f DSGVO). Für das Vereinigte Königreich besteht ein Angemessenheitsbeschluss der Europäischen Kommission. Mit den Links „Route anzeigen“ und „Größere Karte ansehen“ öffnen Sie OpenStreetMap in einem neuen Fenster.
+          </p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Cookies, Schriften und Tracking</h2>
+          <p>
+            Diese Website setzt keine Tracking- oder Analyse-Cookies ein. Schriften werden von unserem eigenen Server ausgeliefert und nicht von Drittanbietern geladen.
+          </p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Links zu anderen Websites</h2>
+          <p>
+            Unsere Website verlinkt auf Partner und andere Anbieter. Erst wenn Sie einen solchen Link anklicken, werden Daten an den jeweiligen Anbieter übertragen. Für die Verarbeitung dort gilt dessen Datenschutzerklärung.
+          </p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Speicherdauer</h2>
+          <p>
+            Wir speichern personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck erforderlich ist. Anfragen löschen wir nach Abschluss der Bearbeitung, sofern keine gesetzlichen Aufbewahrungsfristen (insbesondere nach Handels- und Steuerrecht) entgegenstehen.
+          </p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Ihre Rechte</h2>
+          <p>
+            Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerruf erteilter Einwilligungen (Art. 7 Abs. 3). Eine automatisierte Entscheidungsfindung oder ein Profiling findet nicht statt.
+          </p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Widerspruchsrecht</h2>
+          <p>
+            Soweit wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeiten, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21 DSGVO). Eine formlose Nachricht an die oben genannte Adresse genügt.
+          </p>
+        </article>
+      </Reveal>
+
+      <Reveal>
+        <article class="card">
+          <h2>Beschwerde bei der Aufsichtsbehörde</h2>
+          <p>
+            Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO). Für uns zuständig ist
+            der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Heilbronner
+            Straße 35, 70191 Stuttgart,{" "}
+            <a href="https://www.baden-wuerttemberg.datenschutz.de" target="_blank" rel="noopener">
+              baden-wuerttemberg.datenschutz.de
+            </a>
+            .
+          </p>
+          <p>Stand: Dezember 2026</p>
+        </article>
+      </Reveal>
+    </div>
+  </section>
+</Base>

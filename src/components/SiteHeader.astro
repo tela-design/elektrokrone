@@ -1,0 +1,50 @@
+---
+import { nav, site } from "@/data/site";
+import Brand from "./Brand.astro";
+import Icon from "./Icon.astro";
+
+const path = Astro.url.pathname.replace(/\/$/, "");
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <Brand />
+
+    <nav id="nav" class="primary" aria-label="hauptnavigation">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a class="link" href={item.href} aria-current={path === item.href ? "page" : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    {/* anruf-knopf, nur auf dem desktop. auf dem handy gibt es die leiste unten */}
+    <a class="header-call btn btn-primary" href={site.phoneHref}>
+      <Icon name="phone" /> Anrufen
+    </a>
+
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="menü öffnen">
+      <Icon name="menu" />
+    </button>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".site-header")!;
+  const menu = header.querySelector<HTMLElement>("#nav")!;
+  const button = header.querySelector<HTMLButtonElement>(".menu-btn")!;
+
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  button.addEventListener("click", () => {
+    const open = menu.classList.toggle("is-open");
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", open ? "menü schließen" : "menü öffnen");
+    button.querySelector("use")!.setAttribute("href", `/icons.svg#${open ? "close" : "menu"}`);
+  });
+</script>

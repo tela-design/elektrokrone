@@ -1,0 +1,89 @@
+---
+import { actions } from "astro:actions";
+import { services } from "@/data/services";
+
+// ergebnis für besucher ohne javascript
+const result = Astro.getActionResult(actions.sendInquiry)?.data;
+---
+<form method="POST" action={actions.sendInquiry} class="contact-form">
+  <div class="form-row">
+    <label>
+      Name
+      <input name="name" required autocomplete="name" />
+    </label>
+    <label>
+      E-Mail
+      <input name="email" type="email" required autocomplete="email" />
+    </label>
+  </div>
+
+  <div class="form-row">
+    <label>
+      Telefon (optional)
+      <input name="phone" type="tel" autocomplete="tel" />
+    </label>
+    <label>
+      Anliegen
+      <select name="service">
+        <option value="">bitte wählen</option>
+        {services.map((s) => (
+          <option value={s.title}>{s.title}</option>
+        ))}
+        <option value="Anderes Anliegen">Anderes Anliegen</option>
+      </select>
+    </label>
+  </div>
+
+  <label>
+    Ihre Nachricht
+    <textarea name="message" rows="5" required minlength="10"></textarea>
+  </label>
+
+  {/* honeypot, für menschen unsichtbar */}
+  <div class="hp" aria-hidden="true">
+    <label>
+      Website
+      <input name="website" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+
+  <label class="consent">
+    <input type="checkbox" name="consent" required />
+    <span>
+      Ich habe die <a href="/datenschutz">Datenschutzerklärung</a> gelesen und stimme zu, dass meine Angaben zur
+      Bearbeitung meiner Anfrage verarbeitet werden.
+    </span>
+  </label>
+
+  <button class="btn btn-primary" type="submit">Nachricht senden</button>
+
+  <p role="status" class={result?.ok ? "form-ok" : "form-error"} hidden={!result}>{result?.message}</p>
+</form>
+
+<script>
+  import { actions } from "astro:actions";
+
+  document.querySelectorAll<HTMLFormElement>(".contact-form").forEach((form) => {
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const status = form.querySelector<HTMLElement>("[role=status]")!;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const body = new FormData(form);
+      button.disabled = true;
+      button.textContent = "Wird gesendet …";
+      status.hidden = true;
+
+      const { data } = await actions.sendInquiry(body);
+      const ok = data?.ok ?? false;
+      status.textContent = data?.message ?? "Senden fehlgeschlagen. Bitte versuchen Sie es erneut oder rufen Sie an.";
+      status.className = ok ? "form-ok" : "form-error";
+      status.hidden = false;
+      // eingaben nur nach erfolg leeren
+      if (ok) form.reset();
+
+      button.disabled = false;
+      button.textContent = "Nachricht senden";
+    });
+  });
+</script>

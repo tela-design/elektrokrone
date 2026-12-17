@@ -1,0 +1,60 @@
+---
+// wischbares karussell. die pfeile scrollen eine karte weiter.
+// lange texte sind zuerst gekürzt, "mehr lesen" zeigt den ganzen text
+import type { Review } from "@/data/reviews";
+import Icon from "./Icon.astro";
+
+interface Props {
+  reviews: Review[];
+}
+const { reviews } = Astro.props;
+---
+<div class="review-carousel">
+  <div class="review-track" role="region" aria-label="kundenbewertungen" tabindex="0">
+    {reviews.map((review) => {
+      const long = review.text.length > 170;
+      return (
+        <figure class="card review">
+          <span class="stars" aria-label={`${review.stars} von 5 Sternen`}>
+            ★★★★★
+          </span>
+          <blockquote class={long ? "is-clamped" : undefined}>{review.text}</blockquote>
+          {long && (
+            <button type="button" class="read-more" aria-expanded="false">
+              Mehr lesen
+            </button>
+          )}
+          <figcaption>{review.name}</figcaption>
+        </figure>
+      );
+    })}
+  </div>
+
+  <div class="review-nav">
+    <button type="button" class="nav-btn" data-step="-1" aria-label="vorherige bewertung">
+      <Icon name="chev-left" />
+    </button>
+    <button type="button" class="nav-btn" data-step="1" aria-label="nächste bewertung">
+      <Icon name="chev-right" />
+    </button>
+  </div>
+</div>
+
+<script>
+  const track = document.querySelector<HTMLElement>(".review-track")!;
+
+  document.querySelectorAll<HTMLElement>("[data-step]").forEach((button) =>
+    button.addEventListener("click", () =>
+      track.scrollBy({ left: Number(button.dataset.step) * track.clientWidth * 0.85, behavior: "smooth" }),
+    ),
+  );
+
+  document.querySelectorAll<HTMLButtonElement>(".read-more").forEach((button) =>
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(open));
+      button.textContent = open ? "Weniger anzeigen" : "Mehr lesen";
+      button.previousElementSibling!.classList.toggle("is-clamped", !open);
+    }),
+  );
+</script>

@@ -1,0 +1,36 @@
+---
+import { reviews, reviewStats } from "@/data/reviews";
+import { site } from "@/data/site";
+import Icon from "./Icon.astro";
+import Reveal from "./Reveal.astro";
+import ReviewCarousel from "./ReviewCarousel.astro";
+---
+<section class="section reviews" id="bewertungen" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="section-head">
+      <Reveal>
+        <span class="kicker">Bewertungen</span>
+        <h2 id="reviews-title">Was unsere Kunden sagen</h2>
+        <p class="rating-summary">
+          {/* sterne als text, damit screenreader und suchmaschinen sie lesen */}
+          <span class="stars" aria-label={`${reviewStats.rating} von 5 Sternen`}>
+            ★★★★★
+          </span>{" "}
+          {reviewStats.rating.toFixed(1).replace(".", ",")} von 5 · {reviewStats.count} Bewertungen
+        </p>
+      </Reveal>
+    </div>
+
+    <Reveal>
+      <ReviewCarousel reviews={reviews} />
+    </Reveal>
+
+    {site.googleProfileUrl && (
+      <div class="reviews-more">
+        <a class="btn btn-outline" href={site.googleProfileUrl} target="_blank" rel="noopener">
+          Alle Bewertungen auf Google <Icon name="arrow" />
+        </a>
+      </div>
+    )}
+  </div>
+</section>

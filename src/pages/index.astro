@@ -1,0 +1,193 @@
+---
+import ContactForm from "@/components/ContactForm.astro";
+import HeroReview from "@/components/HeroReview.astro";
+import Icon from "@/components/Icon.astro";
+import Media from "@/components/Media.astro";
+import Reveal from "@/components/Reveal.astro";
+import Reviews from "@/components/Reviews.astro";
+import { reviewStats } from "@/data/reviews";
+import { hours, owner, partners, site } from "@/data/site";
+import Base from "@/layouts/Base.astro";
+import { findImage } from "@/lib/assets";
+
+// bei jedem aufruf neu erzeugt, für die zufällige hero-bewertung
+export const prerender = false;
+
+const teaser = [
+  { icon: "home", title: "Smarthome-Integration", text: "Funk- und Bustechnik mit Homematic IP, damit sich Ihr Zuhause steuern lässt.", href: "/dienstleistungen/smarthome" },
+  { icon: "bulb", title: "Beleuchtungs-installation", text: "Hängeleuchten, Einbauspots und LED-Stripes, passend zu Raum und Stimmung.", href: "/dienstleistungen/beleuchtung" },
+  { icon: "plug", title: "Versorgungstechnik", text: "Zählerschränke, Unterverteilungen und der Anschluss von Wärmepumpen.", href: "/dienstleistungen/elektroinstallation" },
+  { icon: "wrench", title: "Umbau/Neubau-Elektrik", text: "Komplette Elektrik für Neubau und Sanierung, vom ersten Plan bis zur Abnahme.", href: "/dienstleistungen/umbau-neubau" },
+];
+---
+<Base title="Elektriker in Hilzingen-Binningen" description={site.description} path="/">
+  <section class="hero" id="start" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-inner">
+        <p class="eyebrow">Elektromeisterbetrieb aus {site.city}</p>
+        <h1 id="hero-title">Ihr Elektromeister-Betrieb!</h1>
+        <p class="tagline">{site.tagline}</p>
+        <p class="hero-text">
+          Sie haben Probleme mit Ihrer Elektrik oder möchten etwas installieren, aber wissen nicht wie?
+          Dann sind Sie hier genau richtig.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/dienstleistungen">
+            Dienstleistungen entdecken <Icon name="arrow" />
+          </a>
+          <a class="btn btn-ghost" href="/kontakt">Kontakt aufnehmen</a>
+        </div>
+      </div>
+
+      <HeroReview />
+    </div>
+  </section>
+
+  {/* vertrauensleiste: die wichtigsten fakten auf einen blick */}
+  <section class="trust" aria-label="auf einen blick">
+    <ul class="wrap trust-list">
+      <li>
+        <Icon name="shield" />
+        <span>
+          <strong>Elektromeisterbetrieb</strong>
+          <small>{owner.name}</small>
+        </span>
+      </li>
+      <li>
+        <Icon name="clock" />
+        <span>
+          <strong>Seit 2022</strong>
+          <small>heute als GmbH</small>
+        </span>
+      </li>
+      <li>
+        <Icon name="check" />
+        <span>
+          <strong>{reviewStats.rating.toFixed(1).replace(".", ",")} von 5 Sternen</strong>
+          <small>{reviewStats.count} Google-Bewertungen</small>
+        </span>
+      </li>
+      <li>
+        <Icon name="phone" />
+        <span>
+          <strong>{hours[0].days}</strong>
+          <small>{hours[0].time}</small>
+        </span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" id="leistungen" aria-labelledby="leistungen-title">
+    <div class="wrap">
+      <div class="section-head">
+        <Reveal>
+          <span class="kicker">Was wir tun</span>
+          <h2 id="leistungen-title">Unsere Leistungen</h2>
+          <p class="lead">Von der Planung über die Installation bis zur Inbetriebnahme.</p>
+        </Reveal>
+      </div>
+
+      <div class="grid">
+        {teaser.map((t, i) => (
+          <Reveal delay={i * 90}>
+            <a class="card" href={t.href}>
+              <div class="icon-tile">
+                <Icon name={t.icon} />
+              </div>
+              <h3>{t.title}</h3>
+              <p>{t.text}</p>
+              <span class="more">
+                Mehr erfahren <Icon name="arrow" />
+              </span>
+            </a>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Reviews />
+
+  {/* ansprechpartner. foto: public/images/team/constantin-serper.webp */}
+  <section class="section" id="team" aria-labelledby="team-title">
+    <div class="wrap split">
+      <Reveal>
+        <Media
+          src={findImage("images/team", "constantin-serper")}
+          alt={`${owner.name}, ${owner.role}`}
+          label={owner.name}
+          class="split-media"
+        />
+      </Reveal>
+      <Reveal delay={120}>
+        <span class="kicker">Ihr Ansprechpartner</span>
+        <h2 id="team-title">{owner.name}</h2>
+        <p class="role">{owner.role} und Geschäftsführer</p>
+        <p>
+          Bei uns sprechen Sie direkt mit dem Meister. Von der ersten Beratung bis zur Abnahme bleibt Ihr Ansprechpartner
+          derselbe.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={site.phoneHref}>
+            <Icon name="phone" /> {site.phone}
+          </a>
+          <a class="btn btn-ghost" href="/ueberuns">
+            Mehr über uns <Icon name="arrow" />
+          </a>
+        </div>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section" id="partner" aria-labelledby="partner-title">
+    <div class="wrap">
+      <div class="section-head">
+        <Reveal>
+          <span class="kicker">Netzwerk</span>
+          <h2 id="partner-title">Unsere Partner</h2>
+        </Reveal>
+      </div>
+
+      <div class="partner-grid">
+        {partners.map((p, i) => (
+          <Reveal delay={i * 70}>
+            <a class="partner" href={p.url} target="_blank" rel="noopener">
+              <Media
+                src={findImage("images/partner", p.slug)}
+                alt={`Logo ${p.name}`}
+                label={p.name}
+                class="partner-logo"
+                sizes="260px"
+              />
+              <span class="partner-name">{p.name}</span>
+            </a>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kontakt" aria-labelledby="kontakt-title">
+    <div class="wrap contact-split">
+      <Reveal>
+        <span class="kicker">Ihr Projekt</span>
+        <h2 id="kontakt-title">Eine Frage oder ein Projekt im Kopf?</h2>
+        <p class="lead">Rufen Sie uns an oder schreiben Sie uns kurz, worum es geht. Wir melden uns mit einer ehrlichen Einschätzung.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href={site.phoneHref}>
+            <Icon name="phone" /> Jetzt anrufen
+          </a>
+          <a class="btn btn-ghost" href={`mailto:${site.email}`}>
+            <Icon name="mail" /> E-Mail schreiben
+          </a>
+        </div>
+      </Reveal>
+      <Reveal delay={120}>
+        <div class="card">
+          <ContactForm />
+        </div>
+      </Reveal>
+    </div>
+  </section>
+
+</Base>

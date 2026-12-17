@@ -1,0 +1,39 @@
+---
+import Gallery from "@/components/Gallery.astro";
+import Icon from "@/components/Icon.astro";
+import PageHero from "@/components/PageHero.astro";
+import Reveal from "@/components/Reveal.astro";
+import { gallery } from "@/data/gallery";
+import Base from "@/layouts/Base.astro";
+---
+<Base title="Galerie" description="Ausgeführte Arbeiten der Elektro Krone GmbH aus Beleuchtung, Schaltschrankbau und Smarthome." path="/galerie">
+  <PageHero eyebrow="Einblicke" title="Galerie">
+    Ausgeführte Arbeiten aus Beleuchtung, Schaltschrankbau und Smarthome. Ein Klick vergrößert das Bild.
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <Reveal>
+        <Gallery items={gallery} />
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <Reveal>
+        <div class="cta">
+          <div>
+            <h2>Ein ähnliches Projekt geplant?</h2>
+            <p>Erzählen Sie uns, was Sie vorhaben. Wir melden uns mit einer ehrlichen Einschätzung.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="/kontakt">
+              Projekt anfragen <Icon name="arrow" />
+            </a>
+          </div>
+        </div>
+      </Reveal>
+    </div>
+  </section>
+</Base>

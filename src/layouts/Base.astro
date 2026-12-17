@@ -1,0 +1,138 @@
+---
+import { PUBLIC_GSC_VERIFICATION } from "astro:env/client";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/plus-jakarta-sans/latin-600.css";
+import "@fontsource/plus-jakarta-sans/latin-700.css";
+import "@fontsource/plus-jakarta-sans/latin-800.css";
+import "@/styles/global.css";
+import BackToTop from "@/components/BackToTop.astro";
+import Circuit from "@/components/Circuit.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import MobileCallBar from "@/components/MobileCallBar.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import { services } from "@/data/services";
+import { owner, site } from "@/data/site";
+import { asset } from "@/lib/assets";
+
+interface Props {
+  // ohne firmenname, der wird angehängt
+  title: string;
+  description: string;
+  // ohne pfad gibt es keine kanonische url (404)
+  path?: string;
+  // vorschaubild für soziale netzwerke, false lässt die og-angaben weg
+  image?: string | false;
+}
+const { title, description, path, image = "/images/team/firmenauto.webp" } = Astro.props;
+
+const url = path === undefined ? undefined : `${site.url}${path === "/" ? "" : path}`;
+const ogImage = image && url ? `${site.url}${asset(image).src}` : undefined;
+
+// schema.org: lokales handwerksunternehmen und website. eigene bewertungen gehören laut google nicht hinein
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    url: site.url,
+    inLanguage: "de-DE",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Electrician",
+    "@id": `${site.url}/#business`,
+    name: site.name,
+    alternateName: site.brand,
+    url: site.url,
+    telephone: site.phone,
+    email: site.email,
+    description: site.description,
+    image: `${site.url}${asset("/images/team/firmenauto.webp").src}`,
+    logo: `${site.url}${asset("/images/brand/logo.webp").src}`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.street,
+      postalCode: site.zip,
+      addressLocality: site.city,
+      addressCountry: "DE",
+    },
+    founder: { "@type": "Person", name: owner.name, jobTitle: owner.role },
+    foundingDate: "2022",
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "08:00",
+        closes: "12:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "13:00",
+        closes: "17:00",
+      },
+    ],
+    geo: { "@type": "GeoCoordinates", latitude: 47.792629, longitude: 8.7235603 },
+    hasMap: "https://www.openstreetmap.org/?mlat=47.792629&mlon=8.7235603",
+    areaServed: { "@type": "AdministrativeArea", name: "Landkreis Konstanz" },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Leistungen",
+      itemListElement: services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: service.title, url: `${site.url}/dienstleistungen/${service.slug}` },
+      })),
+    },
+  },
+];
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#12151c" />
+    <title>{`${title} – ${site.name}`}</title>
+    <meta name="description" content={description} />
+    <meta name="application-name" content={site.brand} />
+    <meta name="author" content={site.name} />
+    <meta name="robots" content={url ? "index, follow" : "noindex"} />
+    {url && <link rel="canonical" href={url} />}
+    <meta name="format-detection" content="telephone=no" />
+    {/* bestätigung für google search console, per env eintragen */}
+    {PUBLIC_GSC_VERIFICATION && <meta name="google-site-verification" content={PUBLIC_GSC_VERIFICATION} />}
+    {ogImage && (
+      <>
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={url} />
+        <meta property="og:site_name" content={site.name} />
+        <meta property="og:locale" content="de_DE" />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:alt" content={site.name} />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={ogImage} />
+      </>
+    )}
+    <link rel="icon" href="/icon.svg" />
+  </head>
+  <body>
+    <span id="top"></span>
+    <Circuit />
+    <a class="skip" href="#main">
+      zum inhalt springen
+    </a>
+    <SiteHeader />
+    <main id="main"><slot /></main>
+    <SiteFooter />
+    <MobileCallBar />
+    <BackToTop />
+    <JsonLd data={structuredData} />
+  </body>
+</html>

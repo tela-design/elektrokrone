@@ -1,0 +1,22 @@
+---
+// nur das logo, ohne zusatztext. ohne logo-datei gibt es ein symbol.
+// logo liegt unter src/assets/images/brand/logo.(svg|png|webp)
+import { Image } from "astro:assets";
+import { site } from "@/data/site";
+import { asset, findImage } from "@/lib/assets";
+import Icon from "./Icon.astro";
+
+const src = findImage("images/brand", "logo");
+const logo = src ? asset(src) : null;
+---
+<a href="/" class="brand" aria-label={`${site.brand} startseite`}>
+  {
+    logo ? (
+      <Image src={logo} alt={site.brand} height={128} width={Math.round((128 * logo.width) / logo.height)} loading="eager" class="brand-logo" />
+    ) : (
+      <span class="brand-mark">
+        <Icon name="bolt" />
+      </span>
+    )
+  }
+</a>

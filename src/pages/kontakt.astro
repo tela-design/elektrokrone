@@ -1,0 +1,99 @@
+---
+import ContactForm from "@/components/ContactForm.astro";
+import Icon from "@/components/Icon.astro";
+import PageHero from "@/components/PageHero.astro";
+import Reveal from "@/components/Reveal.astro";
+import RouteMap from "@/components/RouteMap.astro";
+import { hours, site } from "@/data/site";
+import Base from "@/layouts/Base.astro";
+import { routeUrl } from "@/lib/map";
+
+// nicht vorab erzeugt, damit das formular auch ohne javascript antwortet
+export const prerender = false;
+---
+<Base title="Kontakt" description="Telefon, E-Mail und Adresse der Elektro Krone GmbH in Hilzingen-Binningen sowie die Öffnungszeiten." path="/kontakt">
+  <PageHero eyebrow="Kontakt" title="Sprechen wir miteinander">
+    Am schnellsten erreichen Sie uns telefonisch. Schreiben Sie uns gern per E-Mail.
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap grid">
+      <Reveal>
+        <article class="card contact-card">
+          <div class="icon-tile">
+            <Icon name="phone" />
+          </div>
+          <h2>Telefon</h2>
+          <a class="contact-value" href={site.phoneHref}>{site.phone}</a>
+          <table class="hours">
+            <tbody>
+              {hours.map((h) => (
+                <tr>
+                  <td>{h.days}</td>
+                  <td>{h.time}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <a class="btn btn-dark" href={site.phoneHref}>
+            <Icon name="phone" /> Jetzt anrufen
+          </a>
+        </article>
+      </Reveal>
+
+      <Reveal delay={90}>
+        <article class="card contact-card">
+          <div class="icon-tile">
+            <Icon name="mail" />
+          </div>
+          <h2>E-Mail</h2>
+          <a class="contact-value" href={`mailto:${site.email}`}>{site.email}</a>
+          <p>Bitte nennen Sie in Ihrer Nachricht kurz Ihr Anliegen. E-Mails bearbeiten wir während unserer Telefonzeiten.</p>
+          <a class="btn btn-primary" href={`mailto:${site.email}`}>
+            <Icon name="mail" /> E-Mail senden
+          </a>
+        </article>
+      </Reveal>
+
+      <Reveal delay={180}>
+        <article class="card contact-card">
+          <div class="icon-tile">
+            <Icon name="pin" />
+          </div>
+          <h2>Adresse</h2>
+          <p class="contact-address">
+            {site.name}
+            <br />
+            {site.street}
+            <br />
+            {site.zip} {site.city}
+          </p>
+          <a class="btn btn-outline" href={routeUrl} target="_blank" rel="noopener">
+            <Icon name="pin" /> Route anzeigen
+          </a>
+        </article>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0" aria-labelledby="form-title">
+    <div class="wrap">
+      <Reveal>
+        <div class="card form-card">
+          <span class="kicker">Anfrage</span>
+          <h2 id="form-title">Schreiben Sie uns</h2>
+          <p class="lead">Beschreiben Sie kurz Ihr Vorhaben. Wir melden uns mit einer ehrlichen Einschätzung.</p>
+          <ContactForm />
+        </div>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <Reveal>
+        <RouteMap />
+      </Reveal>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,31 @@
+---
+// zählt von 0 bis zum wert, sobald die zahl sichtbar ist
+interface Props {
+  to: number;
+}
+const { to } = Astro.props;
+---
+<span data-count={to}>{to}</span>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
+    const to = Number(el.dataset.count);
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+
+        const start = performance.now();
+        const tick = (now: number) => {
+          const p = Math.min((now - start) / 1000, 1);
+          el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        el.textContent = "0";
+        requestAnimationFrame(tick);
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(el);
+  });
+</script>

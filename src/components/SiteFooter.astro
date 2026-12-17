@@ -1,0 +1,57 @@
+---
+import { hours, nav, site } from "@/data/site";
+import Brand from "./Brand.astro";
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <Brand />
+      <p class="footer-lead">Elektroinstallation, Beleuchtung und Smarthome aus {site.city}.</p>
+    </div>
+
+    <div>
+      <h2>Kontakt</h2>
+      <ul>
+        <li><a href={site.phoneHref}>{site.phone}</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li>{site.street}<br />{site.zip} {site.city}</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Öffnungszeiten</h2>
+      <ul>
+        {hours.map((h) => (
+          <li>{h.days}: {h.time}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2>Seiten</h2>
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+        <li><a href="/impressum">Impressum</a></li>
+        <li><a href="/datenschutz">Datenschutz</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap footer-bottom">
+    <span>© {new Date().getFullYear()} {site.name}</span>
+    <span class="footer-links">
+      <a href="/impressum">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
+    </span>
+  </div>
+
+  <div class="wrap footer-credit">
+    <a href="https://teladesign.ch" target="_blank" rel="noopener" aria-label="Tela Design, teladesign.ch">
+      <span>Dein Webauftritt, meisterhaft gewoben</span>
+      {/* liegt unter public/, das svg braucht keine optimierung */}
+      <img src="/images/brand/teladesign.svg" alt="Tela Design" width={77} height={30} />
+    </a>
+  </div>
+</footer>

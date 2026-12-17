@@ -1,0 +1,16 @@
+---
+import { site } from "@/data/site";
+import { LAT, LON, mapUrl } from "@/lib/map";
+
+const D = 0.006;
+const bbox = [LON - D * 1.6, LAT - D, LON + D * 1.6, LAT + D].join(",");
+const address = `${site.street}, ${site.zip} ${site.city}`;
+const src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${LAT}%2C${LON}`;
+---
+<iframe class="route-map" src={src} title={`Karte: ${site.name}, ${address}`} loading="lazy" referrerpolicy="no-referrer"></iframe>
+<p class="map-credit">
+  <a href={mapUrl} target="_blank" rel="noopener">
+    Größere Karte ansehen
+  </a>{" "}
+  · Kartendaten © OpenStreetMap-Mitwirkende
+</p>

@@ -1,0 +1,31 @@
+---
+// zeigt das bild, oder einen platzhalter solange src null ist
+import { Image } from "astro:assets";
+import { asset } from "@/lib/assets";
+import Icon from "./Icon.astro";
+
+interface Props {
+  src: string | null;
+  alt: string;
+  label?: string;
+  sizes?: string;
+  class?: string;
+}
+const { src, alt, label, sizes = "(max-width: 768px) 100vw, 50vw", class: className = "" } = Astro.props;
+
+const meta = src ? asset(src) : null;
+// passende größen für das srcset, nie größer als das original
+const widths = meta ? [...[384, 640, 828, 1200].filter((w) => w < meta.width), Math.min(meta.width, 1600)] : [];
+---
+{
+  meta ? (
+    <div class={`media ${className}`}>
+      <Image src={meta} alt={alt} widths={widths} sizes={sizes} />
+    </div>
+  ) : (
+    <div class={`media media-empty ${className}`} role="img" aria-label={alt}>
+      <Icon name="image" />
+      <span>{label ?? alt}</span>
+    </div>
+  )
+}

@@ -1,0 +1,174 @@
+---
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import Icon from "@/components/Icon.astro";
+import JsonLd from "@/components/JsonLd.astro";
+import Media from "@/components/Media.astro";
+import PageHero from "@/components/PageHero.astro";
+import Reveal from "@/components/Reveal.astro";
+import { services, type Service } from "@/data/services";
+import { site } from "@/data/site";
+import Base from "@/layouts/Base.astro";
+import { captionFromFile, listImages } from "@/lib/assets";
+import { breadcrumbLd } from "@/lib/seo";
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+
+const images = listImages(`images/leistungen/${service.slug}`);
+// die drei folgenden leistungen, damit jede seite intern verlinkt wird
+const position = services.indexOf(service);
+const related = [1, 2, 3].map((n) => services[(position + n) % services.length]);
+const path = `/dienstleistungen/${service.slug}`;
+
+const serviceLd = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: service.seo.title,
+  description: service.seo.description,
+  url: `${site.url}${path}`,
+  provider: { "@id": `${site.url}/#business` },
+  areaServed: { "@type": "City", name: site.city },
+};
+
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: service.seo.faq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+---
+<Base title={service.seo.title} description={service.seo.description} path={path} image={images[0]}>
+  <PageHero eyebrow="Leistung" title={service.seo.title}>
+    {service.seo.intro}
+  </PageHero>
+
+  <section class="section" style="padding-bottom: 0">
+    <div class="wrap">
+      <Breadcrumbs
+        items={[
+          { name: "Start", path: "/" },
+          { name: "Dienstleistungen", path: "/dienstleistungen" },
+          { name: service.title, path: path },
+        ]}
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <Reveal>
+        <span class="kicker">Leistungsumfang</span>
+        <h2>{service.title}</h2>
+        {service.note && <p class="card-note">{service.note}</p>}
+        {service.body.map((p) => (
+          <p>{p}</p>
+        ))}
+        <ul class="checks">
+          {service.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+        <a class="btn btn-primary" href="/kontakt">
+          Anfrage stellen <Icon name="arrow" />
+        </a>
+      </Reveal>
+
+      <Reveal delay={120}>
+        {images.length > 0 ? (
+          <div class="service-strip">
+            {images.map((src) => (
+              <Media src={src} alt={`${service.title}: ${captionFromFile(src)}`} sizes="(min-width: 900px) 300px, 90vw" />
+            ))}
+          </div>
+        ) : (
+          <Media src={null} alt={service.title} label={service.title} class="split-media" />
+        )}
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <div class="section-head">
+        <Reveal>
+          <span class="kicker">Fragen und Antworten</span>
+          <h2>Häufige Fragen zu {service.title}</h2>
+        </Reveal>
+      </div>
+
+      <div class="faq">
+        {service.seo.faq.map((f) => (
+          <Reveal>
+            <details class="faq-item">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <div class="section-head">
+        <Reveal>
+          <span class="kicker">Weitere Leistungen</span>
+          <h2>Das könnte ebenfalls passen</h2>
+        </Reveal>
+      </div>
+      <div class="grid">
+        {related.map((r, i) => (
+          <Reveal delay={i * 90}>
+            <a class="card" href={`/dienstleistungen/${r.slug}`}>
+              <div class="icon-tile">
+                <Icon name={r.icon} />
+              </div>
+              <h3>{r.title}</h3>
+              <span class="more">
+                Details ansehen <Icon name="arrow" />
+              </span>
+            </a>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <Reveal>
+        <div class="cta">
+          <div>
+            <h2>Sie planen ein Projekt?</h2>
+            <p>Schildern Sie uns kurz Ihr Anliegen. Wir melden uns mit einer ehrlichen Einschätzung.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href={site.phoneHref}>
+              <Icon name="phone" /> Jetzt anrufen
+            </a>
+          </div>
+        </div>
+      </Reveal>
+    </div>
+  </section>
+
+  <JsonLd data={serviceLd} />
+  <JsonLd data={faqLd} />
+  <JsonLd
+    data={breadcrumbLd([
+      { name: "Start", path: "/" },
+      { name: "Dienstleistungen", path: "/dienstleistungen" },
+      { name: service.title, path },
+    ])}
+  />
+</Base>

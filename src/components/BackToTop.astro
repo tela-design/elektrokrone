@@ -1,0 +1,14 @@
+---
+// anker-knopf zurück nach oben, erscheint erst nach etwas scrollen
+import Icon from "./Icon.astro";
+---
+<a class="to-top" href="#top" aria-label="Nach oben">
+  <Icon name="arrow" />
+</a>
+
+<script>
+  const link = document.querySelector(".to-top")!;
+  const onScroll = () => link.classList.toggle("is-visible", window.scrollY > 600);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+</script>

@@ -1,0 +1,71 @@
+---
+import Icon from "@/components/Icon.astro";
+import Media from "@/components/Media.astro";
+import PageHero from "@/components/PageHero.astro";
+import Reveal from "@/components/Reveal.astro";
+import { services, slogans } from "@/data/services";
+import Base from "@/layouts/Base.astro";
+import { listImages } from "@/lib/assets";
+
+// ticker-inhalt doppelt, damit die schleife nahtlos läuft
+const tickerItems = [...slogans, ...slogans];
+---
+<Base title="Dienstleistungen" description="Elektroinstallationen, Beleuchtung, Smarthome, Netzwerktechnik, Photovoltaik, Wallbox und Glasfaser (FTTH)." path="/dienstleistungen">
+  <PageHero eyebrow="Leistungen" title="Dienstleistungen">
+    Vom Schaltschrank bis zur Glasfaser: Wir planen, installieren und prüfen Ihre Elektrik, damit alles zuverlässig funktioniert.
+  </PageHero>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {tickerItems.map((s) => (
+        <span class="ticker-item">{s}</span>
+      ))}
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap grid">
+      {services.map((service, i) => {
+        const cover = listImages(`images/leistungen/${service.slug}`)[0] ?? null;
+
+        return (
+          <Reveal delay={(i % 3) * 90}>
+            <article class={`card ${service.wide ? "wide" : ""}`}>
+              <Media src={cover} alt={service.title} label={service.title} class="service-media" />
+
+              <div class="icon-tile">
+                <Icon name={service.icon} />
+              </div>
+              <h2>{service.title}</h2>
+              {service.note && <p class="card-note">{service.note}</p>}
+
+              <p>{service.summary}</p>
+
+              <a class="more" href={`/dienstleistungen/${service.slug}`}>
+                Details ansehen <Icon name="arrow" />
+              </a>
+            </article>
+          </Reveal>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <Reveal>
+        <div class="cta">
+          <div>
+            <h2>Ihre Leistung ist nicht dabei?</h2>
+            <p>Fragen Sie uns einfach. Wir prüfen gemeinsam, was für Ihr Vorhaben möglich ist.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="/kontakt">
+              Kontakt aufnehmen <Icon name="arrow" />
+            </a>
+          </div>
+        </div>
+      </Reveal>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,130 @@
+---
+import CountUp from "@/components/CountUp.astro";
+import Icon from "@/components/Icon.astro";
+import Media from "@/components/Media.astro";
+import PageHero from "@/components/PageHero.astro";
+import Reveal from "@/components/Reveal.astro";
+import { owner } from "@/data/site";
+import { skills, team, timeline } from "@/data/timeline";
+import Base from "@/layouts/Base.astro";
+import { findImage } from "@/lib/assets";
+
+const fleetPhoto = findImage("images/team", "firmenauto");
+const ownerPhoto = findImage("images/team", "constantin-serper");
+---
+<Base title="Über uns" description="Die Elektro Krone GmbH: 2022 gegründet, heute in Hilzingen-Binningen. Ein Team aus Elektromeister, Elektroinstallateuren und Bauhelfern." path="/ueberuns">
+  <PageHero eyebrow="Wer wir sind" title="Über uns">
+    Ein kleines Team mit großem Anspruch: Perfektion, Weiterbildung und die Lösung, die wirklich passt.
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap split">
+      <Reveal>
+        <span class="kicker">Unser Unternehmen</span>
+        <h2>Gegründet 2022, heute als GmbH</h2>
+        <p class="lead">
+          Das Unternehmen „Elektro Krone“ wurde im Jahr 2022 von {owner.name} gegründet. Seit 2026 firmiert es als GmbH.
+        </p>
+        <p>
+          Wir streben nach Perfektionismus, denn so gewinnen wir zufriedene Kunden. Unter dem Motto „Nichts ist unmöglich“
+          nehmen wir jede Herausforderung an und suchen stets die bestmögliche Lösung. Durch kontinuierliche Schulungen
+          bleiben wir auf dem neuesten Stand der Technik.
+        </p>
+      </Reveal>
+      <Reveal delay={120}>
+        <Media src={fleetPhoto} alt="Geschäftsauto der Elektro Krone" label="Geschäftsauto" class="split-media" />
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <div class="section-head">
+        <Reveal>
+          <span class="kicker">Das Team</span>
+          <h2>Wer hinter den Installationen steht</h2>
+        </Reveal>
+      </div>
+
+      <div class="grid">
+        {team.map((t, i) => (
+          <Reveal delay={i * 90}>
+            <div class="card stat">
+              <Icon name="users" />
+              <span class="stat-num">
+                <CountUp to={t.count} />
+              </span>
+              <span class="stat-label">{t.label}</span>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <div class="section-head">
+        <Reveal>
+          <span class="kicker">Unsere Geschichte</span>
+          <h2>Drei Stationen</h2>
+        </Reveal>
+      </div>
+
+      <div class="timeline">
+        {timeline.map((t, i) => (
+          <Reveal delay={i * 120}>
+            <div class="tl-item">
+              <div class="tl-year">{t.year}</div>
+              <h3>{t.title}</h3>
+              <p>{t.text}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap split">
+      <Reveal>
+        <Media src={ownerPhoto} alt={`${owner.name}, ${owner.role}`} label={owner.name} class="split-media" />
+      </Reveal>
+      <Reveal delay={120}>
+        <span class="kicker">Geschäftsführung</span>
+        <h2>{owner.name}</h2>
+        <p class="role">{owner.role}</p>
+        <p>Ihr Elektromeister mit Erfahrung in:</p>
+
+        <ul class="skills">
+          {skills.map((s) => (
+            <li>
+              <Icon name="check" />
+              {s}
+            </li>
+          ))}
+        </ul>
+
+        <div class="badges">
+          <a class="badge" href="https://homematic-ip.com/de" target="_blank" rel="noopener">
+            <Icon name="check" /> Installationspartner von Homematic IP
+          </a>
+          <a class="badge" href="https://www.doorbird.com/de/" target="_blank" rel="noopener">
+            <Icon name="check" /> Autorisierter Partner von DoorBird
+          </a>
+        </div>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0">
+    <div class="wrap">
+      <Reveal>
+        <blockquote class="quote">
+          „Nichts ist unmöglich.“
+          <span class="quote-note">Unser Motto, nach dem wir jede Herausforderung annehmen.</span>
+        </blockquote>
+      </Reveal>
+    </div>
+  </section>
+</Base>
